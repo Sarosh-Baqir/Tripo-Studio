@@ -15,14 +15,17 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import HoverDropdown from "./HoverDropdown";
+import videoSrc from "../assets/vid.mp4";
+import PricingModal from "./PricingModal";
 
-export default function Header() {
-  const [active, setActive] = useState("Generation");
+export default function Header({ selectedNav, onSelectNav }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const [pricingOpen, setPricingOpen] = useState(false);
+  //console.log("selected nav in header: ", selectedNav);
 
-  // close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -34,13 +37,43 @@ export default function Header() {
   }, []);
 
   const navItems = [
-    { name: "Generation", icon: Sparkles },
-    { name: "Overview", icon: Eye },
-    { name: "Segmentation", icon: Scissors },
-    { name: "Retopology", icon: Box },
-    { name: "Texture", icon: Image },
-    { name: "Rigging", icon: Wand2 },
-    { name: "Stylization", icon: Palette },
+    {
+      name: "Generation",
+      icon: Sparkles,
+      description: "Instantly generate high-quality 3D models with AI",
+    },
+    {
+      name: "Overview",
+      icon: Eye,
+      description: "Quickly review your 3D assets in one place",
+    },
+    {
+      name: "Segmentation",
+      icon: Scissors,
+      description: "Break down 3D models into distinct parts for editing",
+      videoSrc: videoSrc,
+    },
+    {
+      name: "Retopology",
+      icon: Box,
+      description: "Automatically optimize 3D meshes for performance",
+    },
+    {
+      name: "Texture",
+      icon: Image,
+      description: "Apply realistic textures to your 3D models",
+      videoSrc: videoSrc,
+    },
+    {
+      name: "Rigging",
+      icon: Wand2,
+      description: "Add skeletons and prepare 3D models for animation",
+    },
+    {
+      name: "Stylization",
+      icon: Palette,
+      description: "Transform 3D models with unique artistic styles",
+    },
   ];
 
   return (
@@ -52,21 +85,30 @@ export default function Header() {
 
       {/* Navigation (hidden on md and below) */}
       <nav className="hidden lg:flex md:gap-4 xl:gap-4 flex-wrap lg:gap-2">
-        {navItems.map(({ name, icon: Icon }) => (
-          <button
-            key={name}
-            onClick={() => setActive(name)}
-            className={`flex items-center gap-2 rounded-full px-4 py-2 lg:px-3 lg:py-1.5 text-sm font-medium transition-colors
-              ${
-                active === name
-                  ? "border-2 border-purple-500 text-white"
-                  : "text-gray-400 hover:text-white"
-              }`}
-          >
-            <Icon size={16} />
-            {name}
-          </button>
-        ))}
+        {navItems.map(({ name, icon: Icon, description, videoSrc }) => {
+          const buttonClasses = `flex items-center gap-2 rounded-full px-4 py-2 lg:px-3 lg:py-1.5 font-medium transition-colors ${
+            selectedNav === name
+              ? "border-2 border-purple-500 text-white"
+              : "text-gray-400 hover:text-white"
+          }`;
+
+          return (
+            <HoverDropdown
+              key={name}
+              label={name}
+              description={description}
+              videoSrc={videoSrc}
+            >
+              <button
+                onClick={() => onSelectNav(name)}
+                className={buttonClasses}
+              >
+                <Icon size={16} />
+                {name}
+              </button>
+            </HoverDropdown>
+          );
+        })}
       </nav>
 
       {/* Right actions */}
@@ -76,7 +118,10 @@ export default function Header() {
           <button className="p-2 hover:bg-gray-800 rounded-full">
             <HelpCircle size={18} />
           </button>
-          <button className="p-2 hover:bg-gray-800 rounded-full">
+          <button
+            onClick={() => setPricingOpen(true)}
+            className="p-2 hover:bg-gray-800 rounded-full"
+          >
             <Plus size={18} />
           </button>
           <button className="p-2 hover:bg-gray-800 rounded-full">
@@ -102,7 +147,10 @@ export default function Header() {
               <button className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm">
                 <HelpCircle size={16} /> Help
               </button>
-              <button className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm">
+              <button
+                onClick={() => setPricingOpen(true)}
+                className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm"
+              >
                 <Plus size={16} /> New
               </button>
               <button className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm">
@@ -150,12 +198,12 @@ export default function Header() {
                 <button
                   key={name}
                   onClick={() => {
-                    setActive(name);
+                    onSelectNav(name);
                     setSidebarOpen(false);
                   }}
-                  className={`flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition-colors
+                  className={`flex items-center gap-3 rounded-lg px-4 py-2 font-medium transition-colors
                     ${
-                      active === name
+                      selectedNav === name
                         ? "bg-purple-600 text-white"
                         : "text-gray-300 hover:bg-gray-800"
                     }`}
@@ -168,6 +216,9 @@ export default function Header() {
           </div>
         </>
       )}
+
+      {/* Pricing Modal */}
+      <PricingModal open={pricingOpen} onClose={() => setPricingOpen(false)} />
     </header>
   );
 }

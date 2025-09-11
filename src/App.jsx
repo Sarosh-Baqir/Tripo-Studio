@@ -11,15 +11,17 @@ function App() {
   const [showStyleOptions, setShowStyleOptions] = useState(false);
   const [selectedStyle, setSelectedStyle] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [selectedNav, setSelectedNav] = useState("Generation");
 
   const handleSidebar = () => {
     setShowStyleOptions(true);
     setIsSidebarOpen(!isSidebarOpen);
   };
+  //console.log("selected nav in app: ", selectedNav);
 
   return (
     <div className="flex flex-col min-h-screen bg-black text-white">
-      <Header />
+      <Header selectedNav={selectedNav} onSelectNav={setSelectedNav} />
 
       {/* Hamburger only on xs */}
       <div className="block md:hidden px-4 py-2">
@@ -42,6 +44,7 @@ function App() {
             onSelectTile={setSelectedTile}
             selectedStyle={selectedStyle}
             onOpenStyle={handleSidebar}
+            selectedNav={selectedNav}
           />
           <RightSidebar />
         </div>
@@ -52,6 +55,7 @@ function App() {
             onSelectTile={setSelectedTile}
             selectedStyle={selectedStyle}
             onOpenStyle={handleSidebar}
+            selectedNav={selectedNav}
           />
           <RightSidebar />
         </div>
@@ -78,6 +82,7 @@ function App() {
             onSelectTile={setSelectedTile}
             selectedStyle={selectedStyle}
             onOpenStyle={handleSidebar}
+            selectedNav={selectedNav}
           />
           <MainContent
             selectedTile={selectedTile}

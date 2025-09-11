@@ -70,7 +70,7 @@ export default function MainContent({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-2">
             {styleOptions.map((style) => (
               <button
                 key={style.id}
@@ -82,12 +82,13 @@ export default function MainContent({
                 <img
                   src={style.img}
                   alt={style.name}
-                  className={`w-48 h-48 object-cover rounded-lg border ${
+                  className={`w-full h-64 object-cover rounded-lg border ${
                     selectedStyle && selectedStyle.id === style.id
                       ? "border-indigo-500"
                       : "border-gray-600"
                   }`}
                 />
+
                 <span>{style.name}</span>
               </button>
             ))}
