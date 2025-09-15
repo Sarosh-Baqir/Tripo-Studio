@@ -18,12 +18,15 @@ import {
 import HoverDropdown from "./HoverDropdown";
 import videoSrc from "../assets/vid.mp4";
 import PricingModal from "./PricingModal";
+import LoginModal from "./LoginModal";
 
 export default function Header({ selectedNav, onSelectNav }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const dropdownRef = useRef(null);
   const [pricingOpen, setPricingOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+
   //console.log("selected nav in header: ", selectedNav);
 
   useEffect(() => {
@@ -127,7 +130,10 @@ export default function Header({ selectedNav, onSelectNav }) {
           <button className="p-2 hover:bg-gray-800 rounded-full">
             <Bell size={18} />
           </button>
-          <button className="ml-2 px-4 py-1 rounded-full bg-gray-800 hover:bg-gray-700">
+          <button
+            onClick={() => setAuthOpen(true)}
+            className="ml-2 px-4 py-1 rounded-full bg-gray-800 hover:bg-gray-700"
+          >
             Sign up / Log in
           </button>
         </div>
@@ -156,7 +162,13 @@ export default function Header({ selectedNav, onSelectNav }) {
               <button className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm">
                 <Bell size={16} /> Notifications
               </button>
-              <button className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm">
+              <button
+                onClick={() => {
+                  setDropdownOpen(false);
+                  setAuthOpen(true);
+                }}
+                className="flex w-full items-center gap-2 px-4 py-2 hover:bg-gray-800 text-sm"
+              >
                 <User size={16} /> Sign up / Log in
               </button>
             </div>
@@ -219,6 +231,8 @@ export default function Header({ selectedNav, onSelectNav }) {
 
       {/* Pricing Modal */}
       <PricingModal open={pricingOpen} onClose={() => setPricingOpen(false)} />
+
+      <LoginModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </header>
   );
 }
